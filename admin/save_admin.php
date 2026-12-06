@@ -3,6 +3,11 @@
 session_start();
 include('includes/connect.php');
 
+if (!isset($_SESSION['SESS_USER_TYPE']) || $_SESSION['SESS_USER_TYPE'] !== 'admin') {
+    header('location: ../index.php');
+    exit;
+}
+
 $a = $_POST['name'];
 $b = $_POST['email'];
 $c = $_POST['state'];
